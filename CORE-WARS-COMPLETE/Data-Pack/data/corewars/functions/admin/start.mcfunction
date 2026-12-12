@@ -1,0 +1,1 @@
+function corewars:match/start

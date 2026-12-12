@@ -1,0 +1,14 @@
+{
+  "target": "Minecraft Java Edition 1.21.4",
+  "arena": {"min": [0, 78, 0], "max": [63, 88, 63], "warning": "This region is replaced when the arena/build function runs."},
+  "preparation_seconds": 45,
+  "battle_seconds": 240,
+  "core_health": 100,
+  "core_hit_damage": 5,
+  "core_hit_cooldown_ticks": 20,
+  "coins_per_battle_second": 1,
+  "coins_per_core_hit": 5,
+  "winner_coins": 100,
+  "participation_coins": 25,
+  "events": {"roll_at_remaining_seconds": [180, 120, 60], "duration_seconds": 30, "implemented_count": 5}
+}
