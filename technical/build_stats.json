@@ -1,0 +1,15 @@
+{
+  "name": "Minecraft Ultimate Mega Base",
+  "dimensions": [
+    320,
+    122,
+    320
+  ],
+  "non_air": 3693453,
+  "palette_states": 187,
+  "data_version": 4189,
+  "materials_total": 3693453,
+  "materials_types": 131,
+  "entities": 173,
+  "block_entities": 955
+}
