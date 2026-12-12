@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import sys
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DP = ROOT / "Data-Pack"
@@ -83,6 +84,22 @@ for path in [DP / "data/minecraft/tags/functions/load.json", DP / "data/minecraf
              RP / "assets/corewars/textures/item/ironblade.png", RP / "assets/corewars/models/item/ironblade.json",
              RP / "assets/minecraft/models/item/iron_sword.json"]:
     check(path.is_file() and path.stat().st_size > 0, f"required asset exists: {path.relative_to(ROOT)}")
+
+# Verify the standalone saves-folder world is a single-root save ZIP with installed pack.
+world_zip = ROOT.parent / "Core-Wars-World.zip"
+world_ok = world_zip.is_file()
+if world_ok:
+    try:
+        with ZipFile(world_zip) as archive:
+            names = archive.namelist()
+            world_ok = archive.testzip() is None
+            world_ok = world_ok and "Core Wars Arena/level.dat" in names
+            world_ok = world_ok and "Core Wars Arena/datapacks/CoreWarsWorld/pack.mcmeta" in names
+            world_ok = world_ok and "Core Wars Arena/datapacks/CoreWarsWorld/data/corewars/functions/world_setup.mcfunction" in names
+            world_ok = world_ok and all(name.startswith("Core Wars Arena/") for name in names)
+    except Exception:
+        world_ok = False
+check(world_ok, "Core-Wars-World.zip is CRC-valid and contains one saves-folder world with the world setup datapack")
 
 print(f"\n{checks} checks, {len(errors)} failures")
 sys.exit(1 if errors else 0)

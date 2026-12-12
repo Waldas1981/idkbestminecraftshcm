@@ -8,7 +8,8 @@
 |---|---|
 | Host-only multiplayer architecture | Implemented as a datapack; no joining-player mod requirement for game logic. |
 | Match start / preparation / battle / timer end | Implemented: request needs at least two online players, random first/second team assignment, 45s preparation, 240s battle, tie-break by remaining core health. |
-| Arena placement | Function builds symmetric 64×64 arena in x/z 0–63 at y 78–88, creates visible markers and teleports assigned teams; it does not alter the world's global spawn. **This overwrites blocks within that exact box.** |
+| Arena placement | Function builds symmetric 64×64 arena in x/z 0–63 at y 78–88, creates visible markers and teleports assigned teams; it does not alter the world's global spawn in the existing-world install. **This overwrites blocks within that exact box.** |
+| Standalone world ZIP | `Core-Wars-World.zip` is a real Java save folder (level.dat + datapack), generated as a fresh superflat world. On first load, a world-only hook builds a compact lobby/training pad and sets spawn there; match start builds the arena. It is structurally packaged, but not runtime-opened in Minecraft here. |
 | Cores | Scoreboard health 100 each; five damage per trigger hit at enemy core, 20 tick attack cooldown, notifications and reward; win completion guarded by match state. The core is not a block-break-protected entity: players must use the provided attack trigger. |
 | Economy and purchases | Persistent world scoreboard coin balance, 1 coin/sec in battle, 5 per core hit, match rewards, four validated coin purchases and clamped +10 repairs. No crystal/shard economy yet. |
 | Classes | Eight selectable vanilla-effect profiles with trade-offs. Switching clears class effects first. These are not bespoke models, progression trees or class-exclusive skills. |
@@ -20,7 +21,7 @@
 
 ## Not implemented (do not infer otherwise)
 
-- Standalone custom Minecraft world save/zip, lobby, tutorial/training range, placed NPCs, map-level spawn routing outside the generated arena.
+- A highly decorated final lobby/tutorial, placed NPCs, deep training course, and multiple complete maps. The save ZIP contains a compact lobby/training pad plus one generated arena, not the full requested world design.
 - Fabric/Forge/NeoForge mod, compiled JAR, native keybind/menu/HUD, client networking, custom renderer, complex 3D models, animated UI or custom sounds.
 - Core block-damage interception/protection against manual mining; structure durability, boundary protection or automatic arena restoration. The generator only owns its explicitly reserved region.
 - Kills/deaths/assists, match history/replay, reconnect flow, disconnect resolution, admin permission system beyond vanilla operator permissions.
