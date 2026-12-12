@@ -1,6 +1,6 @@
 # Core Wars Arena world save
 
-`Core-Wars-World.zip` is a Java Edition 26.3 world archive. Extract it into your Minecraft `saves` folder (do not copy the ZIP file there without extracting it), then open **Core Wars Arena** in the game. The archive contains `level.dat` and the datapack under `datapacks/CoreWarsWorld`; the first world load automatically builds the lobby/training pad once. Starting a match builds the arena.
+`Core-Wars-World.zip` is a Java Edition 26.3 world archive. Extract it into your Minecraft `saves` folder (do not copy the ZIP file there without extracting it), then open **Core Wars Arena** in the game. The archive includes a normal save-folder layout (`data/`, `datapacks/`, `dimensions/`, `entities/`, `poi/`, `playerdata/`, `players/`, `region/`, `stats/`, `advancements/`) plus `level.dat`, `level.dat_old`, `session.lock`, and `icon.png`. Commands and game logic live in `datapacks/CoreWarsWorld`; the first world load automatically builds the lobby/training pad once. Starting a match builds the arena. Empty world-data folders are initialized and populated by Minecraft as you play.
 
 - Java Edition **26.3** only; use a current vanilla launcher profile.
 - Creative world/lobby; players selected for a match are moved to Survival.

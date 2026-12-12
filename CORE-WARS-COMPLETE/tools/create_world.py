@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import struct
 import tempfile
 import time
 from pathlib import Path
@@ -126,7 +127,22 @@ def main():
         staging = Path(tmp) / WORLD_NAME
         pack = staging / "datapacks" / PACK_NAME
         staging.mkdir(parents=True)
+        # Create the standard Java save tree up front so the extracted folder looks
+        # like a normal initialized world, before Minecraft's first save cycle.
+        directories = [
+            "data", "datapacks", "dimensions", "entities", "poi", "playerdata",
+            "players", "region", "stats", "advancements",
+            "dimensions/minecraft/the_nether/entities",
+            "dimensions/minecraft/the_nether/poi",
+            "dimensions/minecraft/the_nether/region",
+            "dimensions/minecraft/the_end/entities",
+            "dimensions/minecraft/the_end/poi",
+            "dimensions/minecraft/the_end/region",
+        ]
+        for rel in directories:
+            (staging / rel).mkdir(parents=True, exist_ok=True)
         shutil.copytree(DATAPACK_SRC, pack)
+        shutil.copy2(ROOT / "Resource-Pack/pack.png", staging / "icon.png")
 
         # This world-specific load hook builds the lobby once. The regular datapack
         # remains suitable for installation in an existing world without a forced lobby.
@@ -141,12 +157,18 @@ def main():
         assert int(check["DataVersion"]) == 5023
         assert int(check["Data"]["DataVersion"]) == 5023
         assert int(check["Data"]["Version"]["Id"]) == 5023
+        shutil.copy2(level_path, staging / "level.dat_old")
+        (staging / "session.lock").write_bytes(struct.pack(">q", int(time.time() * 1000)))
 
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         with ZipFile(OUTPUT, "w", ZIP_DEFLATED, compresslevel=9) as archive:
+            archive.writestr(f"{WORLD_NAME}/", "")
             for path in sorted(staging.rglob("*")):
-                if path.is_file():
-                    archive.write(path, (Path(WORLD_NAME) / path.relative_to(staging)).as_posix())
+                arcname = (Path(WORLD_NAME) / path.relative_to(staging)).as_posix()
+                if path.is_dir():
+                    archive.writestr(arcname.rstrip("/") + "/", "")
+                elif path.is_file():
+                    archive.write(path, arcname)
             if archive.testzip():
                 raise RuntimeError("world ZIP failed CRC validation")
     print(f"Created {OUTPUT} ({OUTPUT.stat().st_size:,} bytes). Extract the '{WORLD_NAME}' folder into .minecraft/saves.")

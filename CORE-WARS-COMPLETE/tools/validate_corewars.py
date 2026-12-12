@@ -125,6 +125,10 @@ if world_ok:
             names = archive.namelist()
             world_ok = archive.testzip() is None
             world_ok = world_ok and "Core Wars Arena/level.dat" in names
+            world_ok = world_ok and "Core Wars Arena/level.dat_old" in names
+            world_ok = world_ok and "Core Wars Arena/session.lock" in names
+            world_ok = world_ok and "Core Wars Arena/icon.png" in names
+            world_ok = world_ok and all(f"Core Wars Arena/{folder}/" in names for folder in ("data", "datapacks", "dimensions", "players", "playerdata", "region"))
             world_ok = world_ok and "Core Wars Arena/datapacks/CoreWarsWorld/pack.mcmeta" in names
             world_ok = world_ok and "Core Wars Arena/datapacks/CoreWarsWorld/data/corewars/function/world_setup.mcfunction" in names
             world_ok = world_ok and all(name.startswith("Core Wars Arena/") for name in names)
