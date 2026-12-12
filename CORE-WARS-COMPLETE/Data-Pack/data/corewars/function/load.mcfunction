@@ -1,4 +1,4 @@
-# Core Wars bootstrap: Java Edition 1.21.4
+# Core Wars bootstrap: Java Edition 26.3
 scoreboard objectives add cw_init dummy
 scoreboard objectives add cw_state dummy
 scoreboard objectives add cw_time dummy

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static packaging checks for the Core Wars 1.21.4 datapack and resource pack."""
+"""Static packaging checks for the Core Wars 26.3 datapack and resource pack."""
 from pathlib import Path
 import json
 import re
@@ -34,12 +34,12 @@ check(json_ok, f"all {len(json_files)} JSON files parse")
 try:
     dpm = json.loads((DP / "pack.mcmeta").read_text())["pack"]
     rpm = json.loads((RP / "pack.mcmeta").read_text())["pack"]
-    check(dpm.get("pack_format") == 61, "data pack format targets Java 1.21.4 (61)")
-    check(rpm.get("pack_format") == 46, "resource pack format targets Java 1.21.4 (46)")
+    check(dpm.get("pack_format") == 121 and dpm.get("min_format") == [121, 0] and dpm.get("max_format") == [121, 0], "data pack format targets Java 26.3 (121.0)")
+    check(rpm.get("pack_format") == 97 and rpm.get("min_format") == [97, 1] and rpm.get("max_format") == [97, 1], "resource pack format targets Java 26.3 (97.1)")
 except Exception as exc:
     check(False, f"pack metadata available: {exc}")
 
-functions = {p.relative_to(DP / "data").with_suffix("").as_posix().replace("/functions/", ":")
+functions = {p.relative_to(DP / "data").with_suffix("").as_posix().replace("/function/", ":")
              for p in (DP / "data").rglob("*.mcfunction")}
 # The namespace-to-location convention yields ids such as corewars:tick and minecraft:load.
 refs = []
@@ -58,7 +58,7 @@ for ref in required:
 
 # Static guardrails for commands that have caused common datapack deployment failures.
 cmd_errors = []
-for path in (DP / "data/corewars/functions").rglob("*.mcfunction"):
+for path in (DP / "data/corewars/function").rglob("*.mcfunction"):
     for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = line.strip()
         if not line or line.startswith("#"):
@@ -80,9 +80,9 @@ for path in (DP / "data/corewars/functions").rglob("*.mcfunction"):
                 cmd_errors.append(f"{path.relative_to(ROOT)}:{lineno} malformed fill: {exc}")
 check(not cmd_errors, f"tellraw components parse and all fill commands stay within 32,768 blocks" + (f" ({cmd_errors[:3]})" if cmd_errors else ""))
 
-for path in [DP / "data/minecraft/tags/functions/load.json", DP / "data/minecraft/tags/functions/tick.json",
+for path in [DP / "data/minecraft/tags/function/load.json", DP / "data/minecraft/tags/function/tick.json",
              RP / "assets/corewars/textures/item/ironblade.png", RP / "assets/corewars/models/item/ironblade.json",
-             RP / "assets/minecraft/models/item/iron_sword.json"]:
+             RP / "assets/minecraft/items/iron_sword.json"]:
     check(path.is_file() and path.stat().st_size > 0, f"required asset exists: {path.relative_to(ROOT)}")
 
 # Validate the Blockbench-importable Java item geometry and every texture reference.
@@ -102,6 +102,19 @@ try:
 except Exception:
     model_ok = False
 check(model_ok, "Ironblade Blockbench-importable model has valid cuboids and all referenced textures")
+item_definition_ok = False
+try:
+    definition = json.loads((RP / "assets/minecraft/items/iron_sword.json").read_text(encoding="utf-8"))["model"]
+    item_definition_ok = (
+        definition.get("type") == "minecraft:range_dispatch"
+        and definition.get("property") == "minecraft:custom_model_data"
+        and definition.get("index") == 0
+        and definition.get("entries", [{}])[0].get("model", {}).get("model") == "corewars:item/ironblade"
+        and (RP / "assets/corewars/models/item/ironblade.json").is_file()
+    )
+except Exception:
+    item_definition_ok = False
+check(item_definition_ok, "Java 26.3 item definition routes custom model data to the Ironblade geometry")
 
 # Verify the standalone saves-folder world is a single-root save ZIP with installed pack.
 world_zip = ROOT.parent / "Core-Wars-World.zip"
@@ -113,7 +126,7 @@ if world_ok:
             world_ok = archive.testzip() is None
             world_ok = world_ok and "Core Wars Arena/level.dat" in names
             world_ok = world_ok and "Core Wars Arena/datapacks/CoreWarsWorld/pack.mcmeta" in names
-            world_ok = world_ok and "Core Wars Arena/datapacks/CoreWarsWorld/data/corewars/functions/world_setup.mcfunction" in names
+            world_ok = world_ok and "Core Wars Arena/datapacks/CoreWarsWorld/data/corewars/function/world_setup.mcfunction" in names
             world_ok = world_ok and all(name.startswith("Core Wars Arena/") for name in names)
     except Exception:
         world_ok = False

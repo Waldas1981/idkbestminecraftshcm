@@ -1,10 +1,10 @@
 # Core Wars — Minecraft Java minigame foundation
 
-Core Wars is a host-installed Minecraft Java 1.21.4 datapack for multiplayer worlds. The host controls match state, teams, scoreboard cores, purchases and rewards. Friends can join through the host's existing multiplayer method; no dedicated server or client mod is required for the included gameplay.
+Core Wars is a host-installed Minecraft Java 26.3 datapack for multiplayer worlds. The host controls match state, teams, scoreboard cores, purchases and rewards. Friends can join through the host's existing multiplayer method; no dedicated server or client mod is required for the included gameplay.
 
 ## Ready-to-play world
 
-Download the single world archive **`Core-Wars-World.zip`** from the Core Wars world release. Extract it into Minecraft's `saves` folder so it creates `saves/Core Wars Arena/level.dat`, then open **Core Wars Arena** in Java 1.21.4. The included datapack builds the lobby on first load and creates the match arena when a two-player match starts.
+Download the single world archive **`Core-Wars-World.zip`** from the Core Wars world release. Extract it into Minecraft's `saves` folder so it creates `saves/Core Wars Arena/level.dat`, then open **Core Wars Arena** in Java 26.3. The included datapack builds the lobby on first load and creates the match arena when a two-player match starts.
 
 The world is a new flat map with a compact lobby/training pad and a 64×64 PvP arena. It is a playable foundation, not the fully art-directed world described in the original design brief.
 

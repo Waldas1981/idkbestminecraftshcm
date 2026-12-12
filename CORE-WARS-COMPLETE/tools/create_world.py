@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a Java 1.21.4 saves-folder world ZIP with Core Wars installed.
+"""Build a Java 26.3 saves-folder world ZIP with Core Wars installed.
 
 Requires: python -m pip install nbtlib
 The archive contains one world directory; extract it into .minecraft/saves.
@@ -69,8 +69,8 @@ def level_data():
         })),
     })
     data = Compound({
-        "DataVersion": Int(4189),
-        "Version": Compound({"Id": Int(4189), "Name": String("1.21.4"), "Snapshot": Byte(0)}),
+        "DataVersion": Int(5023),
+        "Version": Compound({"Id": Int(5023), "Name": String("26.3"), "Snapshot": Byte(0)}),
         "LevelName": String(WORLD_NAME),
         "GameType": Int(1),
         "SpawnX": Int(102), "SpawnY": Int(79), "SpawnZ": Int(32),
@@ -116,7 +116,7 @@ def level_data():
     })
     # Store the same version in the normal world Data compound and at the root as
     # a compatibility mirror; consumers can still read the conventional nested tag.
-    return nbtlib.File({"DataVersion": Int(4189), "Data": data}, root_name="")
+    return nbtlib.File({"DataVersion": Int(5023), "Data": data}, root_name="")
 
 
 def main():
@@ -130,7 +130,7 @@ def main():
 
         # This world-specific load hook builds the lobby once. The regular datapack
         # remains suitable for installation in an existing world without a forced lobby.
-        load_tag = pack / "data/minecraft/tags/functions/load.json"
+        load_tag = pack / "data/minecraft/tags/function/load.json"
         tag = json.loads(load_tag.read_text(encoding="utf-8"))
         if "corewars:world_setup" not in tag["values"]:
             tag["values"].append("corewars:world_setup")
@@ -138,9 +138,9 @@ def main():
         level_path = staging / "level.dat"
         level_data().save(level_path, gzipped=True)
         check = nbtlib.load(level_path)
-        assert int(check["DataVersion"]) == 4189
-        assert int(check["Data"]["DataVersion"]) == 4189
-        assert int(check["Data"]["Version"]["Id"]) == 4189
+        assert int(check["DataVersion"]) == 5023
+        assert int(check["Data"]["DataVersion"]) == 5023
+        assert int(check["Data"]["Version"]["Id"]) == 5023
 
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         with ZipFile(OUTPUT, "w", ZIP_DEFLATED, compresslevel=9) as archive:

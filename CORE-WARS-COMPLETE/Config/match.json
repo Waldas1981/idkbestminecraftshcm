@@ -1,5 +1,5 @@
 {
-  "target": "Minecraft Java Edition 1.21.4",
+  "target": "Minecraft Java Edition 26.3",
   "arena": {"min": [0, 78, 0], "max": [63, 88, 63], "warning": "This region is replaced when the arena/build function runs."},
   "preparation_seconds": 45,
   "battle_seconds": 240,
