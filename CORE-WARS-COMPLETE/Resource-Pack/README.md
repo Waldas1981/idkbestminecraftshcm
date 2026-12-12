@@ -1,3 +1,3 @@
 # Optional resource pack
 
-For Minecraft Java 1.21.4 (resource pack format 46). Enable it client-side or distribute it via your host's resource-pack mechanism. It changes the iron sword with custom model data 1 into the original Ironblade texture. The game logic works without this pack; vanilla clients without it see an ordinary iron sword.
+For Minecraft Java 1.21.4 (resource pack format 46). Enable it client-side or distribute it via your host's resource-pack mechanism. It changes the iron sword with custom model data 1 into an original five-part 3D Ironblade (steel blade, tapered tip, gilt guard, wrapped grip, pommel) with hand-authored 16×16 textures. The model is standard Minecraft Java item-model JSON; import `assets/corewars/models/item/ironblade.json` into free Blockbench as a Java Block/Item model to inspect or edit the geometry. The game logic works without this pack; vanilla clients without it see an ordinary iron sword.

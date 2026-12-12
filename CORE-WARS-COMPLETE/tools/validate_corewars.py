@@ -85,6 +85,24 @@ for path in [DP / "data/minecraft/tags/functions/load.json", DP / "data/minecraf
              RP / "assets/minecraft/models/item/iron_sword.json"]:
     check(path.is_file() and path.stat().st_size > 0, f"required asset exists: {path.relative_to(ROOT)}")
 
+# Validate the Blockbench-importable Java item geometry and every texture reference.
+model_path = RP / "assets/corewars/models/item/ironblade.json"
+model_ok = True
+try:
+    model = json.loads(model_path.read_text(encoding="utf-8"))
+    texture_paths = [value.split(":", 1) for key, value in model["textures"].items() if key != "particle"]
+    for namespace, texture_path in texture_paths:
+        model_ok = model_ok and (RP / "assets" / namespace / "textures" / (texture_path + ".png")).is_file()
+    elements = model.get("elements", [])
+    model_ok = model_ok and len(elements) >= 4
+    for element in elements:
+        model_ok = model_ok and len(element["from"]) == 3 and len(element["to"]) == 3
+        model_ok = model_ok and all(0 <= a < b <= 16 for a, b in zip(element["from"], element["to"]))
+        model_ok = model_ok and set(element["faces"]) == {"north", "south", "east", "west", "up", "down"}
+except Exception:
+    model_ok = False
+check(model_ok, "Ironblade Blockbench-importable model has valid cuboids and all referenced textures")
+
 # Verify the standalone saves-folder world is a single-root save ZIP with installed pack.
 world_zip = ROOT.parent / "Core-Wars-World.zip"
 world_ok = world_zip.is_file()

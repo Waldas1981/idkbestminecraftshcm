@@ -4,7 +4,7 @@ import struct
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSET = ROOT / "resource-pack/assets/corewars/textures/item"
+ASSET = ROOT / "Resource-Pack/assets/corewars/textures/item"
 ASSET.mkdir(parents=True, exist_ok=True)
 
 def png(path, width, height, pixels):
@@ -29,6 +29,33 @@ for x,y in [(13,1),(12,2),(11,3),(10,4),(9,5),(8,6),(7,7),(6,8),(5,9)]: put(p,16
 for x,y,c in [(4,8,(255,201,73,255)),(5,10,(255,201,73,255)),(6,10,(255,201,73,255)),(4,11,(100,63,50,255)),(3,12,(120,80,55,255)),(2,13,(82,50,42,255)),(1,14,(255,201,73,255))]: put(p,16,16,x,y,c)
 png(ASSET / "ironblade.png",16,16,p)
 
+# Handheld 3D model materials: icy steel blade, gilt crossguard, and wrapped grip.
+blade_tex = canvas(16,16)
+for y in range(16):
+    for x in range(16):
+        edge = x in (0,15)
+        shade = (25,126,156,255) if edge else ((218,250,255,255) if x < 4 else (106,208,224,255) if x < 8 else (45,143,177,255) if x < 12 else (18,87,125,255))
+        if (x+y) % 7 == 0 and not edge:
+            shade = (242,255,255,255)
+        put(blade_tex,16,16,x,y,shade)
+png(ASSET / "ironblade_steel.png",16,16,blade_tex)
+
+guard_tex = canvas(16,16)
+for y in range(16):
+    for x in range(16):
+        shade = (112,67,22,255) if x in (0,15) or y in (0,15) else ((255,226,115,255) if (x+y)%4 else (210,151,49,255))
+        put(guard_tex,16,16,x,y,shade)
+png(ASSET / "ironblade_guard.png",16,16,guard_tex)
+
+grip_tex = canvas(16,16)
+for y in range(16):
+    for x in range(16):
+        shade = (86,47,38,255) if (x+y)%4 else (151,94,58,255)
+        if (x-y)%6 == 0:
+            shade = (234,180,75,255)
+        put(grip_tex,16,16,x,y,shade)
+png(ASSET / "ironblade_grip.png",16,16,grip_tex)
+
 p = canvas(16,16)
 for y in range(2,14):
     for x in range(2,14):
@@ -49,4 +76,4 @@ for y in range(10,55):
 for y in range(26,37):
     for x in range(26,37):
         if (x-31)**2+(y-31)**2 <= 25: put(p,64,64,x,y,(230,255,255,255))
-png(ROOT / "resource-pack/pack.png",64,64,p)
+png(ROOT / "Resource-Pack/pack.png",64,64,p)
