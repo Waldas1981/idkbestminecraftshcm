@@ -117,6 +117,15 @@ def main():
               "place a single district, move a district, or rebuild the base one level at a time.", ""]
     with open(os.path.join(OUT, "README.md"), "w") as fh:
         fh.write("\n".join(lines))
+    import zipfile
+    bundle = os.path.join(ROOT, "schematics", "ultimate_mega_base_bundle.zip")
+    with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.write(SRC, "ultimate_mega_base.schem")
+        for m in made:
+            zf.write(os.path.join(OUT, m["file"]), f"additional_formats/{m['file']}")
+        zf.write(os.path.join(OUT, "README.md"), "additional_formats/README.md")
+    print(f"bundle: {os.path.getsize(bundle) / 1024:.0f} KiB")
+
     bad = [m for m in made if not m["verified"]]
     print(f"\n{len(made)} crops written, {len(bad)} failed verification")
     return 1 if bad else 0

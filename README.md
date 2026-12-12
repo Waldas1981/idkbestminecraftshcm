@@ -14,8 +14,8 @@ and a walkable route between every part of it.
 | **Format** | Sponge Schematic **v2** (`.schem`, gzip). WorldEdit 7.2+/7.3, FAWE, or any v2-capable tool |
 | **Dimensions** | 320 (X) × 122 (Y) × 320 (Z) = 12,492,800 cells |
 | **Origin / offset** | `[160, 42, 160]` — paste so the ground deck lands on y=42 |
-| **Download** | [`ultimate_mega_base.schem`](https://github.com/Waldas1981/idkbestminecraftshcm/releases/download/v1.0.0/ultimate_mega_base.schem) (release `v1.0.0`) |
-| **Repository** | <https://github.com/Waldas1981/idkbestminecraftshcm> |
+| **Download** | [`ultimate_mega_base.schem`](https://github.com/Waldas1981/idkbestminecraftshcm/raw/main/schematics/ultimate_mega_base.schem) (80 KB) · [all 13 crops + master as a zip](https://github.com/Waldas1981/idkbestminecraftshcm/raw/main/schematics/ultimate_mega_base_bundle.zip) (126 KB) |
+| **Repository / release** | <https://github.com/Waldas1981/idkbestminecraftshcm> · [release v1.0.0](https://github.com/Waldas1981/idkbestminecraftshcm/releases/tag/v1.0.0) |
 | **Licence** | MIT |
 
 ---
@@ -118,6 +118,9 @@ apiary, pet/stable area, rooftop gardens on three districts.
    `//paste -a`, the underground is hollowed out of solid rock and air is part of the design.
 
 Full walkthrough, world settings and troubleshooting: **[documentation/installation.md](documentation/installation.md)**.
+
+The `.schem` files are committed to this repository and linked above with raw download links (the
+release page `v1.0.0` carries the same notes and source snapshot).
 
 ---
 
