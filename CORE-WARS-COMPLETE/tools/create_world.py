@@ -114,7 +114,9 @@ def level_data():
             "dimensions": dimensions,
         }),
     })
-    return nbtlib.File({"Data": data}, root_name="")
+    # Store the same version in the normal world Data compound and at the root as
+    # a compatibility mirror; consumers can still read the conventional nested tag.
+    return nbtlib.File({"DataVersion": Int(4189), "Data": data}, root_name="")
 
 
 def main():
@@ -133,7 +135,12 @@ def main():
         if "corewars:world_setup" not in tag["values"]:
             tag["values"].append("corewars:world_setup")
         load_tag.write_text(json.dumps(tag, indent=2) + "\n", encoding="utf-8")
-        level_data().save(staging / "level.dat", gzipped=True)
+        level_path = staging / "level.dat"
+        level_data().save(level_path, gzipped=True)
+        check = nbtlib.load(level_path)
+        assert int(check["DataVersion"]) == 4189
+        assert int(check["Data"]["DataVersion"]) == 4189
+        assert int(check["Data"]["Version"]["Id"]) == 4189
 
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         with ZipFile(OUTPUT, "w", ZIP_DEFLATED, compresslevel=9) as archive:
