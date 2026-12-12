@@ -1,0 +1,97 @@
+{
+  "passed": 15,
+  "failed": 0,
+  "warnings": 0,
+  "checks": [
+    {
+      "check": "1. file exists",
+      "ok": true,
+      "detail": "78 KiB",
+      "severity": "error"
+    },
+    {
+      "check": "1b. gzip container",
+      "ok": true,
+      "detail": "gzip magic ok",
+      "severity": "error"
+    },
+    {
+      "check": "1c. NBT parse",
+      "ok": true,
+      "detail": "version=2 dataVersion=4189",
+      "severity": "error"
+    },
+    {
+      "check": "2. schema keys",
+      "ok": true,
+      "detail": "missing none",
+      "severity": "error"
+    },
+    {
+      "check": "2b. dimensions",
+      "ok": true,
+      "detail": "320 x 122 x 320 = 12,492,800 blocks",
+      "severity": "error"
+    },
+    {
+      "check": "2c. palette bounds",
+      "ok": true,
+      "detail": "max index 186 < palette size 187",
+      "severity": "error"
+    },
+    {
+      "check": "3. block-state syntax",
+      "ok": true,
+      "detail": "187 states, 0 invalid",
+      "severity": "error"
+    },
+    {
+      "check": "3c. property ordering",
+      "ok": true,
+      "detail": "0 states with unsorted properties",
+      "severity": "warning"
+    },
+    {
+      "check": "4. block entities",
+      "ok": true,
+      "detail": "955 entities, 0 mismatched",
+      "severity": "error"
+    },
+    {
+      "check": "5. hopper plumbing",
+      "ok": true,
+      "detail": "1255 hoppers, 0 not pointing at a container",
+      "severity": "error"
+    },
+    {
+      "check": "6. liquid safety",
+      "ok": true,
+      "detail": "0 water/lava adjacencies -",
+      "severity": "error"
+    },
+    {
+      "check": "8. ground connectivity",
+      "ok": true,
+      "detail": "85869 reachable cells; districts: A1=ok, A2=ok, A3=ok, B1=ok, B2=ok, B3=ok, C1=ok, C2=ok, C3=ok",
+      "severity": "error"
+    },
+    {
+      "check": "10. farm component inventory",
+      "ok": true,
+      "detail": "observer=175, piston=168, hopper=1255, chest=3907, furnace=70, blast_furnace=41, smoker=47, dispenser=9, composter=5, beehive=4, soul_sand=4, magma_block=80, oak_wall_sign=4, ender_chest=4, beacon=8, brewing_stand=24, enchanting_table=2, bookshelf=516, hopper_minecart=0",
+      "severity": "error"
+    },
+    {
+      "check": "9. lighting",
+      "ok": true,
+      "detail": "2299 light sources for 3,693,453 solid blocks (0.06%)",
+      "severity": "error"
+    },
+    {
+      "check": "info. entities",
+      "ok": true,
+      "detail": "173 entities (hopper minecarts)",
+      "severity": "error"
+    }
+  ]
+}
